@@ -1454,7 +1454,6 @@ function buildRoom({ products }) {
   const aboutSlot = new THREE.Object3D(); aboutSlot.name = 'slot_about'; aboutSlot.position.set(-HX + 0.04, 2.02, -3.75); aboutSlot.rotation.y = Math.PI / 2; aboutSlot.userData = { maxW: 0.95, maxH: 0.6, zone: 'Galeri' }; root.add(aboutSlot); slots.about = aboutSlot;
   const crug = mesh(new THREE.PlaneGeometry(1.9, 2.3), new THREE.MeshStandardMaterial({ name: 'patterned_rug', map: canvasTex(768, 930, drawColorRug), alphaTest: 0.5, roughness: 1 }), 'rug_patterned', root, -2.45, 0.006, -1.4);
   crug.rotation.x = -Math.PI / 2; crug.receiveShadow = true;
-  [[-2.85, -2.1, 0.75], [-2.85, -0.7, 2.4]].forEach(([x, z, ry], i) => { const c = wingChair('dark_wingback_' + i, MAT.charcoal, MAT.fabric); c.position.set(x, 0, z); c.rotation.y = ry; root.add(c); });
   const nsd = sideTable('nook_side_table'); nsd.position.set(-3.2, 0, -1.4); nsd.scale.setScalar(0.85); root.add(nsd);
   const radio = new THREE.Group(); radio.name = 'radio'; radio.position.set(-3.2, 0.53, -1.4); radio.rotation.y = Math.PI / 2; root.add(radio);
   box(radio, 'radio_body', 0.26, 0.17, 0.12, MAT.leather, 0, 0.085, 0); box(radio, 'radio_grille', 0.2, 0.1, 0.005, MAT.walnutDark, 0, 0.09, 0.062); shadows(radio);
